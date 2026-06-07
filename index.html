@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0e14">
+<title>Moto News — Dossiê 2016 a 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#0d1219;
+    --surface:#141c27;
+    --surface-2:#1a2532;
+    --line:#26323f;
+    --gold:#ffb627;
+    --gold-soft:#f5a623;
+    --green:#3ddc57;
+    --green-soft:#2bb84a;
+    --blue:#3b9eff;
+    --red:#ff5252;
+    --text:#e8eef5;
+    --muted:#8a97a6;
+    --muted-2:#5f6b78;
+    --shadow:0 18px 40px -18px rgba(0,0,0,.85);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Barlow',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* ambient background */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(circle at 85% -5%, rgba(255,182,39,.16), transparent 45%),
+      radial-gradient(circle at 5% 30%, rgba(61,220,87,.10), transparent 42%),
+      radial-gradient(circle at 50% 120%, rgba(59,158,255,.10), transparent 50%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px;}
+
+  /* ===== HEADER ===== */
+  header{
+    padding:34px 0 22px;
+    text-align:center;
+    position:relative;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'Barlow Condensed';font-weight:600;letter-spacing:2.5px;
+    text-transform:uppercase;font-size:.72rem;color:var(--gold);
+    border:1px solid rgba(255,182,39,.35);border-radius:30px;
+    padding:5px 14px;margin-bottom:16px;
+    background:rgba(255,182,39,.06);
+  }
+  h1{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(3rem,15vw,6rem);
+    line-height:.92;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    display:inline-block;
+  }
+  /* Texto dourado base */
+  .brand{
+    position:relative;
+    display:inline-block;
+    background:linear-gradient(100deg,#b97e10 0%,var(--gold) 30%,#ffe49a 50%,var(--gold) 70%,#b97e10 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(255,182,39,.25));
+  }
+  /* Reflexo luminoso que varre as letras (M -> S) */
+  .brand::after{
+    content:attr(data-text);
+    position:absolute;inset:0;
+    background:linear-gradient(105deg,
+      transparent 0%, transparent 38%,
+      rgba(255,255,255,.15) 46%,
+      rgba(255,255,255,.95) 50%,
+      rgba(255,255,255,.15) 54%,
+      transparent 62%, transparent 100%);
+    background-size:260% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    background-position:200% 0;
+    animation:shine 3.6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes shine{
+    0%{background-position:200% 0;}
+    55%{background-position:-60% 0;}
+    100%{background-position:-60% 0;}
+  }
+  .moto-word{display:block;}
+  .news-word{display:block;}
+  /* o reflexo passa primeiro em "Moto" e depois em "News" (M -> S) */
+  .news-word::after{animation-delay:.55s;}
+  .subhead{
+    margin:14px auto 0;max-width:430px;color:var(--muted);
+    font-size:1rem;
+  }
+  .subhead b{color:var(--green);font-weight:700;}
+
+  /* ===== NAV BUTTONS ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,rgba(10,14,20,.97),rgba(10,14,20,.86));
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0;
+    margin-top:18px;
+  }
+  .tabs{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    padding:4px 0 8px;
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:13px 5px;border-radius:14px;cursor:pointer;
+    color:var(--muted);
+    font-family:'Barlow Condensed';font-weight:600;
+    text-transform:uppercase;letter-spacing:.4px;
+    font-size:.7rem;text-align:center;line-height:1.05;
+    /* visual 3D */
+    background:linear-gradient(180deg,#1d2735 0%,#131b25 100%);
+    border:1px solid #2c3a49;
+    border-top-color:#3a4a5c;
+    box-shadow:
+      0 6px 0 #0a1018,
+      0 10px 16px -6px rgba(0,0,0,.7),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    transform:translateY(0);
+    transition:transform .12s ease, box-shadow .12s ease, color .2s ease, background .2s ease;
+  }
+  .tab svg{width:23px;height:23px;stroke:currentColor;flex:none;transition:.22s;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
+  .tab .lbl{display:block;text-shadow:0 1px 1px rgba(0,0,0,.5);}
+  .tab:hover{
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:
+      0 8px 0 #0a1018,
+      0 14px 20px -6px rgba(0,0,0,.75),
+      inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  /* pressionado */
+  .tab:active{
+    transform:translateY(5px);
+    box-shadow:
+      0 1px 0 #0a1018,
+      0 3px 7px -3px rgba(0,0,0,.7),
+      inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .tab.active{
+    color:#1a1206;
+    background:linear-gradient(180deg,#ffd065 0%,var(--gold) 55%,#e09b12 100%);
+    border-color:#ffdf94;border-top-color:#ffe9b0;
+    box-shadow:
+      0 6px 0 #8a5e0a,
+      0 12px 20px -6px rgba(255,182,39,.55),
+      inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .tab.active svg{stroke:#1a1206;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3));}
+  .tab.active .lbl{text-shadow:0 1px 0 rgba(255,255,255,.3);}
+
+  /* ===== SECTIONS ===== */
+  main{padding:30px 0 70px;}
+  .panel{display:none;animation:rise .5s ease both;}
+  .panel.show{display:block;}
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .sec-head{margin-bottom:20px;}
+  .sec-kicker{
+    font-family:'Barlow Condensed';font-weight:600;letter-spacing:2px;
+    text-transform:uppercase;font-size:.74rem;color:var(--gold);margin-bottom:4px;
+  }
+  .sec-title{
+    font-family:'Anton';font-size:clamp(1.7rem,6.5vw,2.5rem);
+    text-transform:uppercase;line-height:1;letter-spacing:.5px;
+  }
+  .sec-sub{color:var(--muted);margin-top:8px;font-size:.97rem;max-width:640px;}
+
+  /* ===== PRICE TABLE / CARDS ===== */
+  .scroll-hint{
+    display:none;font-family:'Barlow Condensed';font-weight:600;
+    color:var(--muted-2);font-size:.78rem;letter-spacing:1px;text-transform:uppercase;
+    margin-bottom:8px;text-align:right;
+  }
+  .table-wrap{
+    overflow-x:auto;border-radius:16px;border:1px solid var(--line);
+    background:var(--surface);box-shadow:var(--shadow);
+    -webkit-overflow-scrolling:touch;
+  }
+  table{border-collapse:collapse;width:100%;min-width:560px;}
+  thead th{
+    font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:.6px;font-size:.78rem;padding:14px 12px;text-align:center;
+    background:var(--bg2);border-bottom:2px solid var(--line);color:var(--muted);
+    position:sticky;top:0;
+  }
+  thead th.m{text-align:left;color:var(--text);}
+  thead th.y16{color:var(--blue);}
+  thead th.y26{color:var(--green);}
+  thead th.pc{color:var(--gold);}
+  tbody td{padding:13px 12px;text-align:center;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:500;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(255,182,39,.04);}
+  td.model{text-align:left;min-width:170px;}
+  .model .mk{font-family:'Barlow Condensed';font-weight:600;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted-2);}
+  .model .md{font-weight:700;font-size:.98rem;color:var(--text);line-height:1.1;}
+  .model .tag{font-size:.7rem;color:var(--muted);font-weight:500;}
+  .v16{color:var(--blue);font-weight:600;}
+  .v26{color:var(--green);font-weight:700;}
+  .vnom{color:var(--gold);font-weight:600;}
+  .disc{color:var(--red);font-weight:700;font-family:'Barlow Condensed';letter-spacing:.5px;font-size:.82rem;}
+  .pct{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:1rem;color:var(--green);}
+  .pct svg{width:13px;height:13px;}
+  .pct.low{color:var(--gold);}
+  .dash{color:var(--muted-2);}
+  .pct-note{display:block;font-size:.66rem;color:var(--muted-2);font-weight:500;letter-spacing:.3px;}
+
+  /* ===== STAT CARDS ===== */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:18px 14px;text-align:center;position:relative;overflow:hidden;
+  }
+  .stat .lab{font-family:'Barlow Condensed';font-weight:600;text-transform:uppercase;
+    letter-spacing:.6px;font-size:.72rem;color:var(--muted);line-height:1.15;min-height:2.3em;}
+  .stat .big{font-family:'Anton';font-size:clamp(1.8rem,8vw,2.6rem);margin-top:6px;line-height:1;}
+  .stat.g .big{color:var(--green);}
+  .stat.o .big{color:var(--gold);}
+  .stat.r .big{color:var(--red);font-size:clamp(1.3rem,6vw,1.8rem);}
+  .stat .sm{font-size:.7rem;color:var(--muted-2);margin-top:4px;}
+
+  /* ===== BAR CHART ===== */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:22px 20px;margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .card-title{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:1px;font-size:1.05rem;margin-bottom:18px;color:var(--text);}
+  .card-title span{color:var(--gold);}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:13px;}
+  .bar-name{flex:none;width:120px;font-family:'Barlow Condensed';font-weight:600;
+    font-size:.86rem;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);}
+  .bar-track{flex:1;height:22px;background:var(--bg2);border-radius:6px;overflow:hidden;position:relative;}
+  .bar-fill{height:100%;width:0;border-radius:6px;
+    background:linear-gradient(90deg,var(--green-soft),var(--green));
+    transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+  .bar-val{flex:none;width:48px;text-align:right;font-weight:800;color:var(--green);font-size:.95rem;}
+
+  /* ===== PRACTICAL EXAMPLES ===== */
+  .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .ex{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .ex .en{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:.6px;font-size:1.05rem;margin-bottom:10px;}
+  .ex .row{display:flex;justify-content:space-between;font-size:.82rem;padding:3px 0;color:var(--muted);}
+  .ex .row b{color:var(--text);font-weight:600;}
+  .ex .row.up b{color:var(--green);}
+  .ex.titan .en{color:var(--red);}
+  .ex.bros .en{color:var(--gold);}
+  .ex.nmax .en{color:var(--blue);}
+
+  /* ===== FACTORS ===== */
+  .factors{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .factor{display:flex;align-items:center;gap:9px;background:var(--bg2);
+    border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+    font-size:.86rem;font-weight:500;flex:1 1 calc(50% - 5px);min-width:150px;}
+  .factor .ic{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:rgba(255,182,39,.12);color:var(--gold);}
+  .factor .ic svg{width:18px;height:18px;}
+
+  /* ===== RANKING (theft) ===== */
+  .rank{display:flex;align-items:center;gap:14px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;
+    transition:.2s;}
+  .rank:hover{border-color:var(--red);transform:translateX(3px);}
+  .rank .num{font-family:'Anton';font-size:1.7rem;color:var(--red);width:38px;flex:none;text-align:center;opacity:.85;}
+  .rank .info{flex:1;}
+  .rank .rn{font-weight:700;font-size:1.05rem;color:var(--text);}
+  .rank .rd{font-size:.85rem;color:var(--muted);}
+  .alert-box{background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.3);
+    border-radius:14px;padding:16px 18px;margin:18px 0;}
+  .alert-box .t{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:1px;color:var(--red);display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .alert-box .t svg{width:20px;height:20px;}
+  .alert-box p{font-size:.9rem;color:var(--text);}
+  .region-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .region-tags span{background:var(--bg2);border:1px solid var(--line);border-radius:30px;
+    padding:6px 14px;font-size:.82rem;font-family:'Barlow Condensed';font-weight:600;
+    letter-spacing:.5px;color:var(--muted);}
+
+  /* ===== BGR PROTEÇÃO VEICULAR ===== */
+  .bgr{
+    background:linear-gradient(160deg,#16202c 0%,#0e1620 100%);
+    border:1px solid var(--line);border-radius:20px;
+    padding:26px 22px;margin:24px 0 18px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .bgr::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 100% 0%,rgba(255,182,39,.16),transparent 55%);
+  }
+  .bgr>*{position:relative;z-index:1;}
+  .bgr-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:'Barlow Condensed';font-weight:700;letter-spacing:1.5px;
+    text-transform:uppercase;font-size:.72rem;color:var(--gold);
+    border:1px solid rgba(255,182,39,.4);border-radius:30px;
+    padding:5px 14px;margin-bottom:14px;background:rgba(255,182,39,.07);
+  }
+  .bgr h3{font-family:'Anton';font-size:clamp(1.5rem,6vw,2.1rem);
+    text-transform:uppercase;line-height:1.02;color:var(--text);}
+  .bgr h3 span{color:var(--gold);}
+  .bgr .lede{color:var(--muted);font-size:.95rem;margin-top:10px;}
+  .bgr .lede b{color:var(--text);}
+
+  .price-hero{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    background:var(--bg2);border:1px solid rgba(255,182,39,.25);
+    border-radius:14px;padding:16px 18px;margin:18px 0;
+  }
+  .price-hero .big{font-family:'Anton';font-size:clamp(2rem,9vw,2.8rem);color:var(--gold);line-height:1;}
+  .price-hero .lbl{color:var(--muted);font-size:.88rem;font-weight:500;}
+  .price-hero .lbl b{color:var(--text);font-weight:700;}
+
+  .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:16px;text-align:center;}
+  .plan .pn{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:1px;font-size:.95rem;color:var(--gold);}
+  .plan .pd{font-size:.82rem;color:var(--muted);margin-top:4px;}
+
+  .perk-list{list-style:none;margin:14px 0 0;}
+  .perk-list li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;
+    border-bottom:1px solid var(--line);font-size:.92rem;color:var(--text);}
+  .perk-list li:last-child{border-bottom:none;}
+  .perk-list .ck{flex:none;width:22px;height:22px;border-radius:50%;
+    background:rgba(61,220,87,.15);display:grid;place-items:center;margin-top:1px;}
+  .perk-list .ck svg{width:13px;height:13px;stroke:var(--green);stroke-width:3;}
+  .perk-list b{color:var(--gold);}
+
+  .fipe-note{background:rgba(59,158,255,.08);border:1px solid rgba(59,158,255,.3);
+    border-radius:14px;padding:16px 18px;margin:18px 0;}
+  .fipe-note .t{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:.8px;color:var(--blue);display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.95rem;}
+  .fipe-note .t svg{width:20px;height:20px;stroke:var(--blue);stroke-width:2;}
+  .fipe-note p{font-size:.9rem;color:var(--text);}
+  .fipe-note b{color:var(--blue);}
+
+  .provoke{background:rgba(255,82,82,.07);border-left:4px solid var(--red);
+    border-radius:0 14px 14px 0;padding:16px 18px;margin:18px 0;}
+  .provoke .t{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:.8px;color:var(--red);margin-bottom:8px;font-size:.95rem;
+    display:flex;align-items:center;gap:8px;}
+  .provoke .t svg{width:20px;height:20px;stroke:var(--red);stroke-width:2;}
+  .provoke p{font-size:.9rem;color:var(--text);margin-bottom:8px;}
+  .provoke p:last-child{margin-bottom:0;}
+  .provoke .flavor{color:var(--red);font-weight:700;font-style:italic;}
+
+  .wa-cta{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    width:100%;margin-top:20px;text-decoration:none;
+    background:linear-gradient(180deg,#3ad968 0%,#25b04f 100%);
+    color:#06210f;font-family:'Barlow Condensed';font-weight:700;
+    text-transform:uppercase;letter-spacing:1px;font-size:1.1rem;
+    padding:17px 20px;border-radius:16px;
+    box-shadow:0 6px 0 #176b30,0 14px 24px -8px rgba(37,176,79,.7),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .wa-cta svg{width:26px;height:26px;flex:none;}
+  .wa-cta:hover{transform:translateY(-2px);
+    box-shadow:0 8px 0 #176b30,0 18px 28px -8px rgba(37,176,79,.8),inset 0 1px 0 rgba(255,255,255,.4);}
+  .wa-cta:active{transform:translateY(5px);
+    box-shadow:0 1px 0 #176b30,0 4px 10px -4px rgba(37,176,79,.7),inset 0 1px 0 rgba(255,255,255,.3);}
+  .wa-sub{text-align:center;font-size:.8rem;color:var(--muted-2);margin-top:10px;}
+
+  /* ===== WINNER CARD (cost benefit) ===== */
+  .winner{background:linear-gradient(155deg,rgba(255,182,39,.14),rgba(20,28,39,.9));
+    border:1px solid rgba(255,182,39,.4);border-radius:20px;padding:24px 22px;
+    margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+  .winner::before{content:"🏆";position:absolute;right:-6px;top:-14px;font-size:5rem;opacity:.12;}
+  .winner .crown{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;
+    letter-spacing:2px;font-size:.78rem;color:var(--gold);margin-bottom:6px;}
+  .winner h3{font-family:'Anton';font-size:2rem;text-transform:uppercase;line-height:1;color:var(--text);}
+  .winner .price{color:var(--green);font-weight:700;font-size:1.05rem;margin-top:6px;}
+  .winner p{color:var(--muted);font-size:.92rem;margin-top:12px;}
+  .cb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .cb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .cb .h{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .cb .h svg{width:22px;height:22px;stroke:var(--gold);flex:none;}
+  .cb .h b{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:.95rem;}
+  .cb p{font-size:.85rem;color:var(--muted);}
+  .cb .val{color:var(--green);font-weight:700;}
+
+  /* ===== USE CASE CARDS ===== */
+  .use{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:20px;margin-bottom:14px;border-left:4px solid var(--gold);transition:.2s;}
+  .use:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+  .use.app{border-left-color:var(--gold);}
+  .use.part{border-left-color:var(--blue);}
+  .use.trip{border-left-color:var(--green);}
+  .use.conf{border-left-color:#c77dff;}
+  .use .uh{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .use .uic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--bg2);}
+  .use .uic svg{width:24px;height:24px;}
+  .use.app .uic svg{stroke:var(--gold);}
+  .use.part .uic svg{stroke:var(--blue);}
+  .use.trip .uic svg{stroke:var(--green);}
+  .use.conf .uic svg{stroke:#c77dff;}
+  .use .ut{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:1.15rem;line-height:1;}
+  .use .pick{font-size:.78rem;color:var(--muted);font-family:'Barlow Condensed';letter-spacing:.5px;text-transform:uppercase;}
+  .use .winner-model{font-weight:800;font-size:1.15rem;color:var(--text);margin:4px 0 8px;}
+  .use.app .winner-model{color:var(--gold);}
+  .use.part .winner-model{color:var(--blue);}
+  .use.trip .winner-model{color:var(--green);}
+  .use.conf .winner-model{color:#c77dff;}
+  .use p{font-size:.9rem;color:var(--muted);}
+  .use .alt{margin-top:10px;font-size:.82rem;color:var(--muted-2);}
+  .use .alt b{color:var(--text);}
+
+  /* ===== SOURCES / FOOTER ===== */
+  .sources{font-size:.78rem;color:var(--muted-2);border-top:1px solid var(--line);
+    margin-top:36px;padding-top:18px;text-align:center;line-height:1.6;}
+  .sources b{color:var(--muted);}
+  .disclaimer{font-size:.74rem;color:var(--muted-2);margin-top:8px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:680px){
+    .stats{grid-template-columns:1fr;}
+    .ex-grid{grid-template-columns:1fr;}
+    .cb-grid{grid-template-columns:1fr;}
+    .scroll-hint{display:block;}
+    .bar-name{width:92px;font-size:.78rem;}
+    .tab{font-size:.6rem;padding:9px 3px;letter-spacing:.2px;}
+    .tab svg{width:20px;height:20px;}
+    .factor{flex:1 1 100%;}
+  }
+  @media(max-width:380px){
+    .tab .lbl{font-size:.56rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="badge">● Dossiê 2016 → 2026 ●</span>
+    <h1><span class="brand moto-word" data-text="Moto">Moto</span><span class="brand news-word" data-text="News">News</span></h1>
+    <p class="subhead">Em 10 anos, os preços das motos subiram <b>muito acima da inflação</b>. Veja tudo o que você precisa saber antes de comprar a sua.</p>
+  </header>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="precos">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg>
+        <span class="lbl">Evolução<br>dos Preços</span>
+      </button>
+      <button class="tab" data-tab="roubadas">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="lbl">Mais<br>Roubadas RJ</span>
+      </button>
+      <button class="tab" data-tab="custo">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg>
+        <span class="lbl">Custo-<br>Benefício</span>
+      </button>
+      <button class="tab" data-tab="recomendada">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.7 6.6L12 16.8 6.1 20.3l1.7-6.6L2.6 9.3l6.8-.5z"/></svg>
+        <span class="lbl">Qual<br>Comprar</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- ============ 1. EVOLUÇÃO DOS PREÇOS ============ -->
+  <section class="panel show" id="precos">
+    <div class="sec-head">
+      <div class="sec-kicker">⛽ Análise de mercado</div>
+      <h2 class="sec-title">Evolução dos Preços</h2>
+      <p class="sec-sub">Comparativo dos preços de lançamento dos principais modelos zero km entre 2016 e 2026, com base na Tabela FIPE e preços oficiais das fabricantes.</p>
+    </div>
+
+    <div class="scroll-hint">deslize a tabela →</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="m">Modelo</th>
+            <th class="y16">2016</th>
+            <th class="y26">2026</th>
+            <th>Aumento<br>Nominal</th>
+            <th class="pc">Aumento<br>%</th>
+          </tr>
+        </thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+    </div>
+
+    <div class="stats">
+      <div class="stat g">
+        <div class="lab">Média de aumento dos modelos que existiam em 2016</div>
+        <div class="big">≈110%</div>
+      </div>
+      <div class="stat o">
+        <div class="lab">Inflação acumulada 2016 → 2026 (IPCA)</div>
+        <div class="big">≈65%</div>
+      </div>
+      <div class="stat r">
+        <div class="lab">As motos ficaram cerca de</div>
+        <div class="big" style="color:var(--red);font-size:clamp(1.6rem,7vw,2.3rem)">40% a 50%</div>
+        <div class="sm">mais caras do que o esperado pela inflação</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Aumento percentual <span>— modelos que já existiam em 2016</span></div>
+      <div id="barChart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Exemplo <span>prático</span></div>
+      <div class="ex-grid">
+        <div class="ex titan">
+          <div class="en">Titan 160</div>
+          <div class="row"><span>2016</span><b>R$ 11,5 mil</b></div>
+          <div class="row"><span>2026</span><b>R$ 25,5 mil</b></div>
+          <div class="row up"><span>Aumento</span><b>+121%</b></div>
+        </div>
+        <div class="ex bros">
+          <div class="en">Bros 160</div>
+          <div class="row"><span>2016</span><b>R$ 12,8 mil</b></div>
+          <div class="row"><span>2026</span><b>R$ 29 mil</b></div>
+          <div class="row up"><span>Aumento</span><b>+126%</b></div>
+        </div>
+        <div class="ex nmax">
+          <div class="en">NMAX</div>
+          <div class="row"><span>2016</span><b>R$ 11,4 mil</b></div>
+          <div class="row"><span>2026</span><b>R$ 24,9 mil</b></div>
+          <div class="row up"><span>Aumento</span><b>+119%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">O que <span>impactou</span> os preços</div>
+      <div class="factors">
+        <div class="factor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span> Alta do dólar</div>
+        <div class="factor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg></span> Pandemia (2020–2022)</div>
+        <div class="factor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span> Alta das matérias-primas</div>
+        <div class="factor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 119.8 6.1C11 7 12 9 12 9M12 2v7l4-4"/></svg></span> Exigências ambientais (Promot M5)</div>
+        <div class="factor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span> Mais tecnologia: ABS, controle de tração e painel digital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. MAIS ROUBADAS RJ ============ -->
+  <section class="panel" id="roubadas">
+    <div class="sec-head">
+      <div class="sec-kicker">🛡️ Segurança no Rio de Janeiro</div>
+      <h2 class="sec-title">Mais Roubadas e Furtadas</h2>
+      <p class="sec-sub">Modelos mais visados por criminosos no estado do Rio de Janeiro, segundo levantamentos de seguradoras, publicações especializadas e dados de segurança pública (2025/2026).</p>
+    </div>
+
+    <div id="theftList"></div>
+
+    <div class="alert-box">
+      <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg> Cenário alarmante</div>
+      <p>Em 2023, o Rio de Janeiro chegou a registrar uma média de <b>39 motos furtadas por dia</b> (jornal O Globo), e os índices seguem elevados em 2026. A maioria dos casos se concentra em vias com pouco policiamento e grande circulação de motos de baixa cilindrada — justamente os modelos mais visados.</p>
+      <div class="region-tags">
+        <span>📍 Zona Norte</span>
+        <span>📍 Baixada Fluminense</span>
+        <span>📍 Pavuna</span>
+        <span>📍 Realengo</span>
+        <span>📍 Belford Roxo</span>
+        <span>📍 Nova Iguaçu</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Por que <span>esses modelos?</span></div>
+      <p style="color:var(--muted);font-size:.92rem;">São motos populares, com presença massiva nas ruas, peças com altíssima procura e <b style="color:var(--text)">revenda fácil</b> no mercado paralelo. Quanto mais visado o modelo e a região onde ele circula, maior o risco calculado pelas seguradoras. Para quem deixa a moto na rua ou usa no trabalho diário, proteção contra roubo e furto deixou de ser opcional — virou questão de sobrevivência financeira.</p>
+    </div>
+
+    <!-- ===== BGR PROTEÇÃO VEICULAR ===== -->
+    <div class="bgr">
+      <span class="bgr-tag">🛡️ Proteção inteligente</span>
+      <h3>Proteja sua moto com a <span>BGR Proteção Veicular</span></h3>
+      <p class="lede">Com o cenário de roubos no Rio, a pergunta não é <b>"se"</b>, é <b>"quando"</b>. E proteger custa muito menos do que perder.</p>
+
+      <div class="price-hero">
+        <span class="big">≈ R$ 2.800</span>
+        <span class="lbl">por ano para proteger uma moto avaliada entre <b>R$ 17 mil e R$ 25 mil</b>. Menos de R$ 8 por dia pela tranquilidade de rodar protegido.</span>
+      </div>
+
+      <p class="lede">A BGR trabalha com <b>duas opções</b> que cabem no seu bolso:</p>
+      <div class="plan-grid">
+        <div class="plan">
+          <div class="pn">Plano Anual</div>
+          <div class="pd">Pagamento único, melhor custo total</div>
+        </div>
+        <div class="plan">
+          <div class="pn">Plano Mensal</div>
+          <div class="pd">Parcelas que cabem no orçamento</div>
+        </div>
+      </div>
+
+      <ul class="perk-list">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Moto protegida desde o primeiro dia</b>, sem carência. Aconteceu, você está coberto.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>O maior índice de recuperação pós roubo e furto</b> do Rio de Janeiro — sua moto tem muito mais chance de voltar.</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Atendimento humanizado de ponta a ponta</b>, da cotação ao pós-evento — você fala com gente, não com robô.</span></li>
+      </ul>
+
+      <div class="fipe-note">
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg> Comprou financiada? Atenção!</div>
+        <p>Se você precisar ser indenizado, a BGR paga <b>o valor da Tabela FIPE</b> — e não o valor inflado que você ainda vai pagar até o fim do financiamento. Quem optou por uma empresa especialista em recuperação fez a <b>escolha mais inteligente</b>: protege o patrimônio real da moto, não a dívida.</p>
+      </div>
+
+      <div class="provoke">
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg> Cuidado com a falsa sensação de proteção</div>
+        <p>Sabe aquelas empresas que <b>não cobram nada de entrada</b> e prometem a mensalidade mais barata do mercado? Costumam ser exatamente as que mais dão dor de cabeça: o reboque que não chega, a oficina que não devolve o veículo em condições, a indenização que atrasa mais de 4 meses…</p>
+        <p>Na prática, elas entregam apenas <span class="flavor">"sabor proteção"</span> — a sensação de estar protegido, sem estar protegido de fato.</p>
+        <p><b>Sem entrada e mensalidade muito barata são sinais que pedem cautela</b> na hora de contratar uma proteção veicular. Barato que sai caro não é economia.</p>
+      </div>
+
+      <a class="wa-cta" href="https://wa.me/5521974727199?text=Ol%C3%A1!%20Vim%20pelo%20Moto%20News%20e%20quero%20fazer%20uma%20cota%C3%A7%C3%A3o%20com%20a%20BGR%20Prote%C3%A7%C3%A3o%20Veicular." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.013zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        Fazer cotação no WhatsApp
+      </a>
+      <p class="wa-sub">Fale agora com um consultor BGR · (21) 97472-7199</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. CUSTO-BENEFÍCIO ============ -->
+  <section class="panel" id="custo">
+    <div class="sec-head">
+      <div class="sec-kicker">💰 O melhor custo total de propriedade</div>
+      <h2 class="sec-title">Custo-Benefício</h2>
+      <p class="sec-sub">Custo-benefício de verdade não é só o preço de compra: é quanto você gasta para manter a moto rodando — peças, manutenção, IPVA, combustível, seguro e revenda.</p>
+    </div>
+
+    <div class="winner">
+      <div class="crown">🏆 Campeã de custo-benefício 2026</div>
+      <h3>Honda CG 160</h3>
+      <div class="price">Versões Start / Fan — a partir de ~R$ 17 mil a R$ 21,7 mil</div>
+      <p>Moto mais vendida do Brasil há anos. Mecânica simples e robusta, peças "em cada esquina", manutenção barata e previsível, motor flex econômico e a maior liquidez de revenda do mercado. É a definição de "comprar para trabalhar e não dar dor de cabeça".</p>
+    </div>
+
+    <div class="cb-grid">
+      <div class="cb">
+        <div class="h"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><b>Manutenção</b></div>
+        <p>Revisões tabeladas e <span class="val">as mais baratas do país</span>. Peças originais e paralelas em qualquer oficina, com mão de obra acessível.</p>
+      </div>
+      <div class="cb">
+        <div class="h"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 13l3-7h12l3 7M5 13h14v5H5zM7 18v2M17 18v2"/></svg><b>Combustível</b></div>
+        <p>Motor flex (gasolina/etanol) de 162 cc com boa autonomia. Custo mensal de combustível em torno de <span class="val">R$ 50 a R$ 55</span> no uso urbano moderado.</p>
+      </div>
+      <div class="cb">
+        <div class="h"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><b>IPVA + Licenciamento</b></div>
+        <p>Custo fixo anual entre <span class="val">R$ 580 e R$ 650</span> (varia por estado). Modelos de baixa cilindrada têm isenção de IPVA em vários estados em 2026.</p>
+      </div>
+      <div class="cb">
+        <div class="h"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>Seguro / Proteção</b></div>
+        <p>Por ser o modelo mais visado, o seguro tradicional sobe — algo entre <span class="val">R$ 1.300 e R$ 1.600/ano</span>. Vale comparar com associações de proteção veicular.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-title">Vice-campeã: <span>Yamaha Factor 150</span></div>
+      <p style="color:var(--muted);font-size:.92rem;">Alternativa mais suave à CG: condução leve, suspensão confortável (reduz o cansaço em longas jornadas) e ótima economia em rotação constante. Manutenção previsível e alta liquidez também. Excelente escolha para quem prioriza conforto no dia a dia urbano.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. QUAL COMPRAR ============ -->
+  <section class="panel" id="recomendada">
+    <div class="sec-head">
+      <div class="sec-kicker">⭐ A moto certa para cada objetivo</div>
+      <h2 class="sec-title">Qual Moto Comprar</h2>
+      <p class="sec-sub">Não existe "a melhor moto" — existe a melhor moto para o seu uso. Veja a recomendação por perfil, com base no equilíbrio entre desempenho, economia, conforto e manutenção.</p>
+    </div>
+
+    <div class="use app">
+      <div class="uh">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+        <div>
+          <div class="ut">Trabalhar em Aplicativo / Delivery</div>
+          <div class="pick">Líder absoluta do delivery</div>
+        </div>
+      </div>
+      <div class="winner-model">🥇 Honda CG 160 (Start)</div>
+      <p>A mais equilibrada entre economia, resistência e manutenção para quem roda 8 a 12 horas por dia. Mecânica indestrutível, peças rápidas e o menor custo por km do mercado — por isso lidera o delivery urbano no Brasil.</p>
+      <div class="alt"><b>Alternativas:</b> Honda Biz 125 (melhor consumo e porta-objetos para trajetos curtos) · Yamaha Factor 150 (mais conforto de assento).</div>
+    </div>
+
+    <div class="use part">
+      <div class="uh">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5h7l3 5h4v4h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+        <div>
+          <div class="ut">Uso Particular Urbano</div>
+          <div class="pick">Dia a dia na cidade</div>
+        </div>
+      </div>
+      <div class="winner-model">🥇 Yamaha Factor 150 / Honda CG 160</div>
+      <p>Para ir ao trabalho, faculdade e resolver a vida na cidade, o que pesa é agilidade no trânsito, baixo consumo e custo baixo de propriedade. A Factor entrega condução suave e conforto; a CG entrega a maior rede de assistência do país.</p>
+      <div class="alt"><b>Quer praticidade total?</b> Honda Biz — câmbio semiautomático, leve e fácil de pilotar.</div>
+    </div>
+
+    <div class="use trip">
+      <div class="uh">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <div>
+          <div class="ut">Viagens Mais Distantes</div>
+          <div class="pick">Estrada e estabilidade</div>
+        </div>
+      </div>
+      <div class="winner-model">🥇 Yamaha Lander XTZ 300 / Honda Sahara 300</div>
+      <p>Para rodovia e trechos longos, cilindrada e estabilidade entram na conta. As trail de 300 cc oferecem fôlego em velocidade de cruzeiro, suspensão de curso longo e postura ereta confortável para horas pilotando.</p>
+      <div class="alt"><b>Mais em conta:</b> Honda Bros 160 e Yamaha Crosser — versáteis para cidade, terra e pequenas viagens.</div>
+    </div>
+
+    <div class="use conf">
+      <div class="uh">
+        <span class="uic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a4 4 0 014-4h6a4 4 0 014 4M3 16h18v3H3zM8 12V8a4 4 0 018 0v4"/></svg></span>
+        <div>
+          <div class="ut">Conforto Máximo</div>
+          <div class="pick">Scooters automáticas</div>
+        </div>
+      </div>
+      <div class="winner-model">🥇 Honda PCX / Yamaha NMAX</div>
+      <p>Sem troca de marcha, banco espaçoso, porta-objetos, painel digital e tecnologias como ABS, controle de tração e Start-Stop. A transmissão CVT mantém o motor sempre na faixa mais eficiente — conforto e economia no trânsito "anda e para".</p>
+      <div class="alt"><b>Quer mais robustez e estilo?</b> Honda ADV e Yamaha XMAX — scooters maiores, ideais também para trechos de rodovia.</div>
+    </div>
+  </section>
+
+  <!-- ===== SOURCES ===== -->
+  <div class="sources">
+    <p><b>Fontes:</b> Tabela FIPE, preços públicos de lançamento e sites oficiais das fabricantes (2016 e 2026); levantamentos de seguradoras, publicações especializadas e dados de segurança pública do RJ (2025/2026).</p>
+    <p class="disclaimer">Conteúdo informativo. Os valores são aproximados e podem variar conforme frete, concessionária, estado, perfil do condutor e condições de mercado.</p>
+  </div>
+
+</div>
+</main>
+
+<script>
+  // ---------- DADOS DA TABELA DE PREÇOS (extraídos da imagem) ----------
+  const motos = [
+    {mk:"Yamaha", md:"Factor 150", v16:"R$ 9.490", v26:"—", nom:"—", pct:null},
+    {mk:"Yamaha", md:"Factor 160", v16:"—", v26:"R$ 18.990", nom:"—", pct:100, note:"sobre a antiga 150"},
+    {mk:"Honda", md:"CG Titan 160", v16:"R$ 11.520", v26:"R$ 25.450", nom:"R$ 13.930", pct:121},
+    {mk:"Honda", md:"CG Start 160", v16:"R$ 9.570", v26:"R$ 21.700", nom:"R$ 12.130", pct:127},
+    {mk:"Yamaha", md:"Crosser", v16:"R$ 11.890", v26:"R$ 23.990", nom:"R$ 12.100", pct:102},
+    {mk:"Yamaha", md:"Lander XTZ 250", tag:"(2016)", v16:"R$ 15.490", v26:"—", nom:"—", pct:null},
+    {mk:"Yamaha", md:"Lander XTZ 300", tag:"(atual)", v16:"—", v26:"R$ 36.990", nom:"—", pct:139, note:"sobre a antiga 250"},
+    {mk:"Honda", md:"Bros 160", v16:"R$ 12.800", v26:"R$ 29.000", nom:"R$ 16.200", pct:126},
+    {mk:"Honda", md:"Bros 150", tag:"(último ano)", v16:"R$ 10.700", v26:"DISC", nom:"—", pct:null},
+    {mk:"Yamaha", md:"NMAX", v16:"R$ 11.390", v26:"R$ 24.990", nom:"R$ 13.600", pct:119},
+    {mk:"Yamaha", md:"XMAX", v16:"—", v26:"R$ 39.990", nom:"—", pct:null},
+    {mk:"Honda", md:"PCX", v16:"R$ 12.990", v26:"R$ 22.700", nom:"R$ 9.710", pct:75, low:true},
+    {mk:"Honda", md:"ADV", v16:"—", v26:"R$ 28.700", nom:"—", pct:null},
+    {mk:"Honda", md:"Sahara 300", v16:"—", v26:"R$ 39.900", nom:"—", pct:null}
+  ];
+
+  const arrowUp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+
+  function pctCell(m){
+    if(m.v26==="DISC") return '<span class="disc">Descontinuada</span>';
+    if(m.pct===null) return '<span class="dash">—</span>';
+    let cls = m.low ? 'pct low' : 'pct';
+    let html = `<span class="${cls}">${arrowUp}${m.pct}%</span>`;
+    if(m.note) html += `<span class="pct-note">${m.note}</span>`;
+    return html;
+  }
+  function v26Cell(m){
+    if(m.v26==="DISC") return '<span class="disc">Descontinuada</span>';
+    if(m.v26==="—") return '<span class="dash">—</span>';
+    return `<span class="v26">${m.v26}</span>`;
+  }
+  function cell(val, cls){
+    if(val==="—") return '<span class="dash">—</span>';
+    return `<span class="${cls}">${val}</span>`;
+  }
+
+  const body = document.getElementById('priceBody');
+  body.innerHTML = motos.map(m=>`
+    <tr>
+      <td class="model">
+        <span class="mk">${m.mk}</span>
+        <span class="md">${m.md} ${m.tag?`<span class="tag">${m.tag}</span>`:''}</span>
+      </td>
+      <td>${cell(m.v16,'v16')}</td>
+      <td>${v26Cell(m)}</td>
+      <td>${cell(m.nom,'vnom')}</td>
+      <td>${pctCell(m)}</td>
+    </tr>`).join('');
+
+  // ---------- GRÁFICO DE BARRAS ----------
+  const bars = [
+    {n:"CG Start 160", v:127},
+    {n:"Bros 160", v:126},
+    {n:"CG Titan 160", v:121},
+    {n:"NMAX", v:119},
+    {n:"Crosser", v:102},
+    {n:"Factor 150→160", v:100},
+    {n:"PCX", v:75}
+  ];
+  const maxBar = 150;
+  document.getElementById('barChart').innerHTML = bars.map(b=>`
+    <div class="bar-row">
+      <span class="bar-name">${b.n}</span>
+      <span class="bar-track"><span class="bar-fill" data-w="${(b.v/maxBar*100).toFixed(1)}"></span></span>
+      <span class="bar-val">${b.v}%</span>
+    </div>`).join('');
+
+  // ---------- LISTA DE MAIS ROUBADAS RJ ----------
+  const thefts = [
+    {n:"Honda CG 160", d:"Líder absoluta — presença massiva nas ruas e revenda de peças facílima."},
+    {n:"Honda Pop 110i", d:"Econômica e usada em grande quantidade; alvo pelo uso cotidiano."},
+    {n:"Honda Biz 125", d:"Moto urbana muito usada em entregas; leve e fácil de manusear."},
+    {n:"Yamaha Fazer 250", d:"Média cilindrada de bom desempenho que atrai os criminosos."},
+    {n:"Yamaha YBR 125", d:"Tradicional e de frota simples, vulnerável pelo uso intenso."},
+    {n:"Honda NXR 160 Bros", d:"Versátil para uso urbano e rural, popular nas regiões periféricas."},
+    {n:"Yamaha Factor", d:"Popular e de fácil escoamento, fecha a lista dos mais visados."}
+  ];
+  document.getElementById('theftList').innerHTML = thefts.map((t,i)=>`
+    <div class="rank">
+      <span class="num">${i+1}</span>
+      <div class="info"><div class="rn">${t.n}</div><div class="rd">${t.d}</div></div>
+    </div>`).join('');
+
+  // ---------- TROCA DE ABAS ----------
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('show'));
+      tab.classList.add('active');
+      const target = document.getElementById(tab.dataset.tab);
+      target.classList.add('show');
+      animateBars();
+      window.scrollTo({top: document.querySelector('nav').offsetTop - 4, behavior:'smooth'});
+    });
+  });
+
+  // ---------- ANIMAÇÃO DAS BARRAS ----------
+  function animateBars(){
+    document.querySelectorAll('.bar-fill').forEach((f,i)=>{
+      f.style.width='0';
+      setTimeout(()=>{ f.style.width = f.dataset.w + '%'; }, 120 + i*90);
+    });
+  }
+  // dispara na carga inicial (aba de preços)
+  window.addEventListener('load', ()=> setTimeout(animateBars, 300));
+</script>
+</body>
+</html>
